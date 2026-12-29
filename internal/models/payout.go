@@ -9,4 +9,6 @@ type Payout struct {
 	IndempotencyKey string
 	Status          string
 	CreatedAt       time.Time
+	WalletID        *int64
+	BeneficiaryID   *int64
 }
