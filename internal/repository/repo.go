@@ -13,3 +13,10 @@ type WalletRepository interface {
 	DELETEByID(ctx context.Context, id int64) (*models.SplitRule, error) // deactivate by making it false
 
 }
+type BeneficiaryRepository interface {
+	GETByID(ctx context.Context, id int64) (*models.Beneficiary, error)
+	UPDATEByID(ctx context.Context, id int64) (*models.Beneficiary, error)
+	READByID(ctx context.Context, id int64) (*models.Beneficiary, error)
+	DELETEByID(ctx context.Context, id int64) (*models.SplitRule, error) // deactivate by making it false
+
+}
