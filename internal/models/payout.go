@@ -3,12 +3,13 @@ package models
 import "time"
 
 type Payout struct {
-	ID              int64
-	UserID          int64
-	AmountCredited  int64
-	IndempotencyKey string
-	Status          string
-	CreatedAt       time.Time
-	WalletID        *int64
-	BeneficiaryID   *int64
+	ID             int64
+	Amount         int64
+	IdempotencyKey string
+	ProviderRef    string
+	Status         string
+	WalletID       *int64
+	BeneficiaryID  *int64
+	CreatedAt      time.Time
+	UpdatedAt      time.Time
 }
