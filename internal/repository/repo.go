@@ -9,4 +9,7 @@ import (
 type WalletRepository interface {
 	GETByID(ctx context.Context, id int64) (*models.Wallet, error)
 	UPDATEByID(ctx context.Context, id int64) (*models.Wallet, error)
+	READByID(ctx context.Context, id int64) (*models.Wallet, error)
+	DELETEByID(ctx context.Context, id int64) (*models.SplitRule, error) // deactivate by making it false
+
 }
