@@ -20,3 +20,17 @@ type BeneficiaryRepository interface {
 	DELETEByID(ctx context.Context, id int64) (*models.SplitRule, error) // deactivate by making it false
 
 }
+type TransactionRepository interface {
+	GETByID(ctx context.Context, id int64) (*models.Transaction, error)
+	UPDATEByID(ctx context.Context, id int64) (*models.Transaction, error)
+	READByID(ctx context.Context, id int64) (*models.Transaction, error)
+	DELETEByID(ctx context.Context, id int64) (*models.Transaction, error) // deactivate by making it false
+
+}
+type PayoutRepository interface {
+	GETByID(ctx context.Context, id int64) (*models.Payout, error)
+	UPDATEByID(ctx context.Context, id int64) (*models.Payout, error)
+	READByID(ctx context.Context, id int64) (*models.Payout, error)
+	DELETEByID(ctx context.Context, id int64) (*models.SplitRule, error) // deactivate by making it false
+
+}
