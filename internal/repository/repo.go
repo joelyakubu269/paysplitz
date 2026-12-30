@@ -13,18 +13,16 @@ type WalletRepository interface {
 	Deactivate(ctx context.Context, id int64) error
 }
 type BeneficiaryRepository interface {
-	GETByID(ctx context.Context, id int64) (*models.Beneficiary, error)
-	UPDATEByID(ctx context.Context, id int64) (*models.Beneficiary, error)
-	READByID(ctx context.Context, id int64) (*models.Beneficiary, error)
-	DELETEByID(ctx context.Context, id int64) (*models.SplitRule, error) // deactivate by making it false
-
+	Create(ctx context.Context, beneficiary *models.Beneficiary) error
+	GetByID(ctx context.Context, id int64) (*models.Beneficiary, error)
+	GetByUserID(ctx context.Context, userID int64) ([]*models.Beneficiary, error)
+	Update(ctx context.Context, beneficiary *models.Beneficiary) error
+	Deactivate(ctx context.Context, id int64) error
 }
 type TransactionRepository interface {
-	GETByID(ctx context.Context, id int64) (*models.Transaction, error)
-	UPDATEByID(ctx context.Context, id int64) (*models.Transaction, error)
-	READByID(ctx context.Context, id int64) (*models.Transaction, error)
-	DELETEByID(ctx context.Context, id int64) (*models.Transaction, error) // deactivate by making it false
-
+	Create(ctx context.Context, transaction *models.Transaction) error
+	GetByID(ctx context.Context, id int64) (models.Transaction, error)
+	GetByUserID(ctx context.Context, userID int64) ([]*models.Transaction, error)
 }
 type PayoutRepository interface {
 	GETByID(ctx context.Context, id int64) (*models.Payout, error)
