@@ -7,11 +7,10 @@ import (
 )
 
 type WalletRepository interface {
-	GETByID(ctx context.Context, id int64) (*models.Wallet, error)
-	UPDATEByID(ctx context.Context, id int64) (*models.Wallet, error)
-	READByID(ctx context.Context, id int64) (*models.Wallet, error)
-	DELETEByID(ctx context.Context, id int64) (*models.SplitRule, error) // deactivate by making it false
-
+	Create(ctx context.Context, wallet *models.Wallet) error
+	GetByID(ctx context.Context, id int64) (*models.Wallet, error)
+	GetByUserID(ctx context.Context, userID int64) ([]*models.Wallet, error)
+	Deactivate(ctx context.Context, id int64) error
 }
 type BeneficiaryRepository interface {
 	GETByID(ctx context.Context, id int64) (*models.Beneficiary, error)
