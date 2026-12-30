@@ -1,14 +1,18 @@
 package models
 
-import "time"
+import (
+	"time"
+
+	"github.com/google/uuid"
+)
 
 type Transaction struct {
-	ID          string
-	ProviderRef string
-	UserID      int64
-	CreatedAt   time.Time
-	UpdatedAt   time.Time
-
-	AmountRecieved int64
+	ID             int64
+	PublicID       uuid.UUID
+	UserID         int64
+	ProviderRef    string
+	AmountReceived int64
 	Status         string
+	CreatedAt      time.Time
+	UpdatedAt      time.Time
 }
