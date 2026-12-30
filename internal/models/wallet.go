@@ -7,6 +7,7 @@ type Wallet struct {
 	UserID    int64
 	Type      string
 	Balance   int64
+	IsActive  bool
 	CreatedAt time.Time
 	UpdatedAt time.Time
 }
