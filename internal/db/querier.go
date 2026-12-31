@@ -9,10 +9,15 @@ import (
 )
 
 type Querier interface {
+	CreateBeneficiary(ctx context.Context, arg CreateBeneficiaryParams) (Beneficiary, error)
 	CreateWallet(ctx context.Context, arg CreateWalletParams) (Wallet, error)
+	DeactivateBeneficiary(ctx context.Context, id int64) error
 	DeactivateWallet(ctx context.Context, id int64) error
+	GetBeneficiariesByUserID(ctx context.Context, userID int64) ([]Beneficiary, error)
+	GetBeneficiaryByID(ctx context.Context, id int64) (Beneficiary, error)
 	GetWalletByID(ctx context.Context, id int64) (Wallet, error)
 	GetWalletsByUserID(ctx context.Context, userID int64) ([]Wallet, error)
+	UpdateBeneficiary(ctx context.Context, arg UpdateBeneficiaryParams) (Beneficiary, error)
 }
 
 var _ Querier = (*Queries)(nil)
